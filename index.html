@@ -77,6 +77,74 @@
     border-bottom: 1px solid var(--border);
   }
 
+  /* Hamburger Menu */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    z-index: 200;
+    padding: 8px;
+    background: none;
+    border: none;
+  }
+
+  .hamburger span {
+    width: 24px;
+    height: 2px;
+    background: var(--accent);
+    transition: all 0.3s ease;
+    display: block;
+  }
+
+  .hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+
+  .hamburger.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+
+  /* Mobile Menu Overlay */
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(2, 8, 18, 0.97);
+    backdrop-filter: blur(20px);
+    z-index: 150;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 36px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .mobile-menu.open {
+    display: flex;
+    opacity: 1;
+  }
+
+  .mobile-menu a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .mobile-menu a:hover {
+    color: var(--accent);
+  }
+
   .nav-logo {
     font-family: 'Space Mono', monospace;
     font-size: 14px;
@@ -772,16 +840,185 @@
     transform: translateY(0);
   }
 
-  /* Responsive */
+  /* Responsive - Tablet */
   @media (max-width: 900px) {
     nav { padding: 20px 30px; }
     .nav-links { display: none; }
-    section { padding: 100px 30px; }
+    .hamburger { display: flex; }
+    section { padding: 80px 30px; }
     #about, #contact { grid-template-columns: 1fr; gap: 48px; }
     .skills-grid { grid-template-columns: 1fr 1fr; }
     .projects-grid { grid-template-columns: 1fr; }
     .hero-stats { display: none; }
     #hero { max-width: 100%; }
+    .data-viz { display: none; }
+    footer { padding: 30px 30px; }
+  }
+
+  /* Responsive - Phone */
+  @media (max-width: 480px) {
+    nav { padding: 16px 20px; }
+
+    section { padding: 60px 20px; }
+
+    #hero { padding-top: 100px; min-height: auto; padding-bottom: 60px; }
+
+    .hero-tag {
+      font-size: 10px;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+
+    .hero-name {
+      font-size: clamp(38px, 12vw, 60px);
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-size: 13px;
+      margin-bottom: 32px;
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 36px;
+    }
+
+    .hero-cta {
+      flex-direction: column;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .btn-primary, .btn-secondary {
+      justify-content: center;
+      padding: 14px 24px;
+      font-size: 12px;
+    }
+
+    .section-header { margin-bottom: 40px; }
+
+    .section-title {
+      font-size: clamp(28px, 8vw, 40px);
+    }
+
+    .section-tag {
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    /* About Section */
+    #about { gap: 32px; padding-top: 40px; }
+
+    .about-text p {
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    .about-card {
+      padding: 24px;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    }
+
+    .info-value {
+      font-size: 13px;
+      word-break: break-word;
+    }
+
+    .info-icon {
+      width: 32px;
+      height: 32px;
+      font-size: 12px;
+    }
+
+    .info-row { gap: 12px; padding: 12px 0; }
+
+    /* Skills */
+    .skills-grid { grid-template-columns: 1fr; gap: 16px; }
+
+    .skill-category {
+      padding: 24px;
+    }
+
+    .skill-cat-name { font-size: 15px; margin-bottom: 14px; }
+
+    .skill-tag {
+      font-size: 10px;
+      padding: 4px 10px;
+    }
+
+    /* Projects */
+    .project-card {
+      padding: 24px;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    }
+
+    .project-title { font-size: 18px; }
+
+    .project-desc {
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .project-number { font-size: 10px; margin-bottom: 14px; }
+
+    .project-badge { font-size: 9px; padding: 3px 8px; }
+
+    .tech-chip { font-size: 9px; padding: 3px 8px; }
+
+    .project-links {
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .project-link { font-size: 10px; }
+
+    /* Contact */
+    #contact { gap: 32px; padding-bottom: 60px; }
+
+    .contact-link {
+      padding: 14px 16px;
+      gap: 12px;
+    }
+
+    .contact-link-icon {
+      width: 36px;
+      height: 36px;
+      font-size: 16px;
+    }
+
+    .contact-link-value {
+      font-size: 13px;
+      word-break: break-word;
+      overflow-wrap: break-word;
+    }
+
+    .contact-link-label { font-size: 9px; }
+
+    /* Contact Form */
+    .contact-form {
+      padding: 24px;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+    }
+
+    .form-label { font-size: 9px; }
+    .form-input { padding: 12px 14px; font-size: 14px; }
+    .form-submit { font-size: 11px; letter-spacing: 2px; padding: 14px; }
+
+    /* Footer */
+    footer {
+      padding: 24px 20px;
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    /* Orbs - reduce size on mobile */
+    .orb1 { width: 200px; height: 200px; }
+    .orb2 { width: 250px; height: 250px; }
+    .orb3 { width: 150px; height: 150px; }
   }
 
   /* Cursor dot */
@@ -849,7 +1086,20 @@
     <li><a href="#projects">Projects</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
+  <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
 </nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#skills" onclick="closeMenu()">Skills</a>
+  <a href="#projects" onclick="closeMenu()">Projects</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+</div>
 
 <!-- HERO -->
 <section id="hero">
@@ -1019,9 +1269,23 @@
       </div>
     </div>
 
+    <div class="skill-category reveal" style="transition-delay:0.4s">
+      <div class="skill-cat-icon">📈</div>
+      <div class="skill-cat-name">Excel & Spreadsheets</div>
+      <div class="skill-tags">
+        <span class="skill-tag green">Advanced Excel</span>
+        <span class="skill-tag green">Pivot Tables</span>
+        <span class="skill-tag green">VLOOKUP / XLOOKUP</span>
+        <span class="skill-tag green">Power Query</span>
+        <span class="skill-tag green">Data Validation</span>
+        <span class="skill-tag green">Conditional Formatting</span>
+        <span class="skill-tag green">Charts & Dashboards</span>
+        <span class="skill-tag green">Financial Modeling</span>
+      </div>
+    </div>
 
   </div>
-  </div>
+</div>
 </section>
 
 <!-- PROJECTS -->
@@ -1188,6 +1452,7 @@
 </footer>
 
 <script>
+  // Scroll reveal
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(el => {
       if (el.isIntersecting) el.target.classList.add('visible');
@@ -1195,6 +1460,7 @@
   }, { threshold: 0.1 });
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
+  // Active nav link
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav-links a');
   window.addEventListener('scroll', () => {
@@ -1206,6 +1472,22 @@
       link.style.color = link.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
     });
   });
+
+  // Hamburger menu toggle
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    mobileMenu.classList.toggle('open');
+    document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+  });
+
+  function closeMenu() {
+    hamburger.classList.remove('active');
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+  }
 </script>
 </body>
 </html>
